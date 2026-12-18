@@ -1,6 +1,6 @@
 [Setup]
 AppName=京东供应商标签生成器
-AppVersion=1.1.6
+AppVersion=1.1.7
 AppPublisher=qiuhangchen
 AppPublisherURL=https://github.com/qiuhangchen/jd-supplier-label-generator
 AppSupportURL=https://github.com/qiuhangchen/jd-supplier-label-generator
@@ -11,7 +11,7 @@ AllowNoIcons=yes
 LicenseFile=LICENSE
 SetupIconFile=assets\favicon.ico
 OutputDir=dist
-OutputBaseFilename=jd-supplier-label-generator-v1.1.6-20261218
+OutputBaseFilename=jd-supplier-label-generator-v1.1.7-20261218
 Compression=zip
 SolidCompression=yes
 PrivilegesRequired=lowest

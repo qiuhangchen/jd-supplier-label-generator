@@ -13,7 +13,7 @@ from typing import Dict
 
 APP_NAME = "京东供应商标签生成器"
 APP_SLUG = "jd-supplier-label-generator"
-APP_VERSION = "1.1.6"
+APP_VERSION = "1.1.7"
 GITHUB_REPOSITORY = "qiuhangchen/jd-supplier-label-generator"
 GITHUB_RELEASES_URL = f"https://github.com/{GITHUB_REPOSITORY}/releases"
 GITHUB_LATEST_RELEASE_API = f"https://api.github.com/repos/{GITHUB_REPOSITORY}/releases/latest"
@@ -2905,11 +2905,15 @@ class SupplierLabelGeneratorWindow(QMainWindow):
                         )
                         brand_cell = str(ws.cell(row, columns["brand"]).value or "").strip()
                         raw_code69 = ws.cell(row, columns["code69"]).value if has_code69_column else None
-                        code69 = "" if raw_code69 is None else str(raw_code69).strip()
+                        code69 = barcode_cell_text(raw_code69)
+                        if code69 == "/":
+                            code69 = ""
                         sn_full = (
                             str(ws.cell(row, columns["sn"]).value or "").strip()
                             if has_sn_column else ""
                         )
+                        if sn_full == "/":
+                            sn_full = ""
                         template_filename = str(ws.cell(row, columns["number"]).value or "").strip()
                         
                         if not sku or not template_filename:
@@ -2917,13 +2921,9 @@ class SupplierLabelGeneratorWindow(QMainWindow):
                         
                         total_count += 1
                         
-                        # 新变体可省略 69码、SN 两列；旧螺旋桨行则是两列都为空。
-                        # 两种情况统一使用不含 69/SN 的通用模板，并以“编号”命名。
-                        is_plain_label = (
-                            (not has_code69_column and not has_sn_column)
-                            or (not code69 and not sn_full)
-                        )
-                        is_no_69 = code69 == "0" and bool(sn_full)
+                        # 按每行实际填写的编码选择模板，空值和 / 都表示未填写。
+                        is_plain_label = not code69 and not sn_full
+                        is_no_69 = code69 in ("", "0") and bool(sn_full)
                         
                         try:
                             if code80 not in ("", "/"):
@@ -2991,18 +2991,18 @@ class SupplierLabelGeneratorWindow(QMainWindow):
                                 
                                 print(f"[DEBUG] 行{row}：template_filename={template_filename}, seq_num={seq_num}, product_name={product_name}")
                                 
-                                # 从 D列 的 SN 码中提取信息
+                                # 从 SN 列提取信息
                                 # SN 格式: SG/NB + 序号(1-3位) + 年份(2或4位) + 日期(4位) + 批次(3位)
                                 if not sn_full:
-                                    print(f"[DEBUG] 行{row}：D列SN码为空")
-                                    skipped_rows.append(sku)
+                                    print(f"[DEBUG] 行{row}：SN码为空")
+                                    skipped_rows.append(f"{sku}（SN码为空）")
                                     continue
                                 
                                 sn_parts = self.parse_sn(sn_full)
                                 
                                 if not sn_parts:
                                     print(f"[DEBUG] 行{row}：无法解析SN码: {sn_full}")
-                                    skipped_rows.append(sku)
+                                    skipped_rows.append(f"{sku}（SN码格式不正确）")
                                     continue
                                 
                                 sn_prefix = sn_parts['prefix']
