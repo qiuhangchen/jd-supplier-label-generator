@@ -13,8 +13,8 @@ from typing import Dict
 
 APP_NAME = "京东供应商标签生成器"
 APP_SLUG = "jd-supplier-label-generator"
-APP_VERSION = "1.1.5"
-GITHUB_REPOSITORY = "xgb819/jd-supplier-label-generator"
+APP_VERSION = "1.1.6"
+GITHUB_REPOSITORY = "qiuhangchen/jd-supplier-label-generator"
 GITHUB_RELEASES_URL = f"https://github.com/{GITHUB_REPOSITORY}/releases"
 GITHUB_LATEST_RELEASE_API = f"https://api.github.com/repos/{GITHUB_REPOSITORY}/releases/latest"
 USER_AGENT = f"{APP_SLUG}/{APP_VERSION}"
@@ -5857,7 +5857,7 @@ class SheetMappingDialog(QDialog):
         check_update_btn = QPushButton("检测更新")
         check_update_btn.clicked.connect(self.check_for_updates)
         version_layout.addWidget(check_update_btn, 1, 1)
-        maker_label = QLabel("Made by xgb819")
+        maker_label = QLabel("Made by qiuhangchen")
         maker_label.setObjectName("mutedText")
         maker_label.setAlignment(Qt.AlignHCenter | Qt.AlignVCenter)
         version_layout.addWidget(maker_label, 2, 0, 1, 2)

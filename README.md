@@ -19,13 +19,13 @@
 
 ### 方式一：使用安装程序（推荐）
 
-下载最新的 `jd-supplier-label-generator-v1.1.5-20261205.exe` 并运行安装程序。
+下载最新的 `jd-supplier-label-generator-v1.1.6-20261218.exe` 并运行安装程序。
 
 ### 方式二：从源代码运行
 
 1. 克隆仓库：
 ```bash
-git clone https://github.com/xgb819/jd-supplier-label-generator.git
+git clone https://github.com/qiuhangchen/jd-supplier-label-generator.git
 cd jd-supplier-label-generator
 ```
 
@@ -59,10 +59,10 @@ python gui_app.py
 - 检测更新
 - 设置导出路径
 
-## 开发者
+## 维护
 
-- **GitHub**: [xgb819](https://github.com/xgb819)
-- **邮箱**: xgb819@gmail.com
+- **当前仓库**: [qiuhangchen/jd-supplier-label-generator](https://github.com/qiuhangchen/jd-supplier-label-generator)
+- **原始项目**: [xgb819/jd-supplier-label-generator](https://github.com/xgb819/jd-supplier-label-generator)
 
 提交代码时请使用 **英文** 编写 commit message，避免在 GitHub 上出现乱码。
 
